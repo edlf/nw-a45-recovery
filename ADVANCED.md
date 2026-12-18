@@ -42,9 +42,9 @@ The placeholders in `src/ui.c` (`install`, `show_reset`, `show_backup`,
 - **Reboot to U-Boot**: U-Boot should read the `bootloader` restart command
   (for example from a TOPRGU or RTC register the kernel's reboot-mode driver
   sets) and stay in fastboot or its menu.
-- **Packaging**: a Buildroot package in br2-walkman, an init script that
-  starts the app in the rescue system, and the font in
-  `/usr/share/zees-recovery/`. It must still fit RECOVERY's 16 MiB.
+- **Font**: MiSans (6.5 MB) doesn't fit RECOVERY's 16 MiB, so the device
+  draws with the built-in Montserrat. A subset of MiSans with only the
+  characters the app uses would be a few tens of KB.
 
 ## Look
 
@@ -62,7 +62,10 @@ The placeholders in `src/ui.c` (`install`, `show_reset`, `show_backup`,
 
 ## Build details
 
-The device build takes Buildroot's compiler, FreeType and LVGL
+br2-walkman's package `zees-recovery` builds this checkout
+(`../recovery`) and puts the app and `S95recovery` into the RECOVERY
+initramfs only (`images/rescue-overlay/`, added by `mkrescue.py`). By
+hand, the device build takes Buildroot's compiler, FreeType and LVGL
 (`sonix-lvgl`):
 
 ```sh

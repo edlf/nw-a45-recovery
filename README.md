@@ -7,8 +7,11 @@ taken out. It's a small LVGL app, controlled by touch or the side keys.
 **Status: a template.** The menu, the battery and microSD status, the card
 repair and the reboots work. Installing updates, factory reset, backup and
 restore are placeholders that say "Not available yet" until they're written
-for the Walkman's eMMC. The app isn't packaged in br2-walkman yet, so the
-RECOVERY image doesn't start it.
+for the Walkman's eMMC.
+
+br2-walkman builds it (package `zees-recovery`) into the RECOVERY
+initramfs only, where `S95recovery` starts it. It isn't in the normal
+system.
 
 <p>
   <img src="assets/screenshots/main.png" width="160" alt="Main menu">
@@ -73,5 +76,6 @@ Good to know:
 | | |
 |---|---|
 | App | `/usr/bin/zees_recovery` |
-| Data | `/usr/share/zees-recovery/` (the font) |
-| Log | `/tmp/zees_recovery.log` |
+| Start script | `/etc/init.d/S95recovery` (restarts the app if it exits) |
+| Font | `/usr/share/zees-recovery/default.otf`, not installed by br2-walkman (too big for RECOVERY): LVGL's built-in Montserrat is used |
+| Log | `/tmp/zees_recovery.log`; its output also in `/var/log/zees_recovery.log` |
